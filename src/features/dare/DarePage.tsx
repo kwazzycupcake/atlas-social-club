@@ -232,7 +232,7 @@ export function DarePage() {
             <div className={s.choices}>
               <ButtonLink to={`/map-hunt/${region}?from=dare`}>Find the rest of {regionLabel} →</ButtonLink>
               <ButtonLink to="/daily" variant="secondary">
-                {voyageDone ? 'See today’s voyage' : 'Today’s voyage'}
+                {voyageDone ? 'See the daily voyage' : 'Daily voyage'}
               </ButtonLink>
               <Link to="/" className={s.homeLink}>
                 Back home

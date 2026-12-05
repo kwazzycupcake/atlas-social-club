@@ -70,7 +70,7 @@ const router = createBrowserRouter([
       {
         path: '/daily',
         lazy: async () => ({ Component: (await import('./features/daily/DailyPage')).DailyPage }),
-        handle: title('Today’s voyage'),
+        handle: title('Daily voyage'),
       },
       { path: '*', element: <NotFound />, handle: title('Off the map') },
     ],

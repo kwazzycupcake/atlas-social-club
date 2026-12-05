@@ -24,8 +24,43 @@
 
 .stats {
   display: flex;
+  align-items: center;
   gap: 10px;
   margin-left: auto;
+}
+
+/* the daily voyage lives up here, so the dare can own the homepage */
+.voyageLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px 8px 10px;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--butter);
+  box-shadow: var(--shadow-s);
+  font-weight: 800;
+  font-size: 15px;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform var(--dur) var(--ease-bounce), box-shadow var(--dur) var(--ease-out);
+}
+.voyageLink:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 4px 5px 0 var(--ink);
+}
+.voyageLink[data-done='true'] {
+  background: var(--card);
+}
+/* a little coral dot until today's voyage is sailed */
+.voyageDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: var(--coral);
 }
 
 @media (max-width: 480px) {
@@ -44,6 +79,20 @@
   }
   .stats {
     gap: 8px;
+  }
+  .voyageLink {
+    min-height: 34px;
+    padding: 5px 9px 5px 7px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  /* on small phones the word "voyage" goes; the compass says the rest */
+  .voyageText {
+    font-size: 0;
+  }
+  .voyageText::before {
+    content: 'Daily';
+    font-size: 13px;
   }
   .stats > span {
     min-height: 34px;

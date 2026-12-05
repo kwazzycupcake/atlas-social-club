@@ -48,7 +48,7 @@ src/
   features/capitals/     Capital Hop: start screen, quiz (both directions), departures board
   features/dare/         Today's dare ("Bet you can't find ___"): one country, three tries,
                          win card, then an invitation to that continent's Map Hunt
-  features/daily/        Today's voyage: five seeded stops a day (voyage.ts) + page
+  features/daily/        Daily voyage: five seeded stops a day (voyage.ts) + page
   features/passport/     My Passport: rank, stats, your atlas, best times, voyage stamps, reset
   features/home/         homepage
   features/stub/         placeholder pages for games still to come

@@ -175,7 +175,7 @@ export function recordAnswer(kind: 'flags' | 'capitals', code: string, correct: 
   });
 }
 
-/** Saves today's voyage (once per day; a second finish never overwrites). */
+/** Saves the daily voyage (once per day; a second finish never overwrites). */
 export function recordDaily(day: string, record: DailyRecord) {
   updateProgress((p) => (p.daily[day] ? p : withStreak({ ...p, daily: { ...p.daily, [day]: record } }, new Date(record.finishedAt))));
 }

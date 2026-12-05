@@ -164,7 +164,7 @@ export function PassportPage() {
             Voyage stamps
           </h2>
           <Link to="/daily" className={s.textLink}>
-            Today’s voyage
+            Daily voyage
           </Link>
         </div>
         <VoyageStamps daily={p.daily} />

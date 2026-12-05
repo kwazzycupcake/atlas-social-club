@@ -3,12 +3,13 @@ import { Link, Outlet, useLocation, useMatches, useNavigation } from 'react-rout
 import type { TitleFn } from '../../App';
 import { liveStreak, useProgress } from '../../progress/store';
 import { Chip } from '../ui';
-import { FlameIcon } from '../ui/Icons';
+import { CheckIcon, CompassIcon, FlameIcon } from '../ui/Icons';
+import { dayKey } from '../../lib/daily';
 import { LogoMark } from './Logo';
 import s from './layout.module.css';
 
-// No game navigation in the header for now: the line-up of games is still
-// growing, so games are reached from the homepage cards.
+// The header keeps only the daily voyage (an everyday ritual) and the streak;
+// the games are reached from the homepage cards.
 function SiteHeader() {
   const progress = useProgress();
   return (
@@ -19,6 +20,15 @@ function SiteHeader() {
           <span className={`brand-type ${s.brandName}`}>Atlas Social Club</span>
         </Link>
         <div className={s.stats}>
+          <Link to="/daily" className={s.voyageLink} data-done={Boolean(progress.daily[dayKey()])}>
+            <CompassIcon size={20} />
+            <span className={s.voyageText}>Daily voyage</span>
+            {progress.daily[dayKey()] ? (
+              <CheckIcon size={16} title="sailed today" />
+            ) : (
+              <span className={s.voyageDot} aria-label="not sailed yet today" role="img" />
+            )}
+          </Link>
           <Chip label={`${liveStreak(progress)} day streak`}>
             <FlameIcon size={18} />
             <span className="num">{liveStreak(progress)}</span>

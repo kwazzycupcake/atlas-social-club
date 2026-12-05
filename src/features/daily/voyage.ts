@@ -1,4 +1,4 @@
-// Today's voyage: five stops, the same for everyone on a given day.
+// Daily voyage: five stops, the same for everyone on a given day.
 // Everything is derived from the date with a seeded random generator, so no
 // server is needed and every player sees identical questions and options.
 import { COUNTRIES, type Country } from '../../data/countries';

@@ -90,9 +90,6 @@ function Hero({ progress }: { progress: Progress }) {
             : '(Go on, prove us wrong.)'}
         </span>
       </h1>
-      <p className={s.lede}>
-        Tap countries, spot flags, hop between capitals.
-      </p>
       <div className={s.heroActions}>
         {done ? (
           <ButtonLink to="/dare" size="large">
@@ -103,9 +100,6 @@ function Hero({ progress }: { progress: Progress }) {
             Prove it <ArrowIcon size={20} />
           </ButtonLink>
         )}
-        <ButtonLink to="/daily" variant="secondary" size="large">
-          Today’s voyage
-        </ButtonLink>
       </div>
     </header>
   );
@@ -195,6 +189,7 @@ function Games({ progress }: { progress: Progress }) {
         <h2 id="games-title" className={`display ${s.sectionTitle}`}>
           Three ways to play
         </h2>
+        <p className={s.sectionLede}>Tap countries, spot flags, hop between capitals.</p>
       </div>
       <div className={s.gameGrid}>
         {games.map((g) => (
@@ -234,7 +229,7 @@ function DailyVoyage({ progress }: { progress: Progress }) {
     <Frame as="section" className={s.daily} gap="var(--card)" aria-labelledby="daily-title">
       <div className={s.dailyHead}>
         <div>
-          <p className="caption">Today’s voyage · No. {edition}</p>
+          <p className="caption">Daily voyage · No. {edition}</p>
           <h2 id="daily-title" className={`display ${s.dailyTitle}`}>
             Five stops,
             <br />

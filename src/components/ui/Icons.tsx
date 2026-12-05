@@ -99,3 +99,11 @@ export const PassportIcon = (p: IconProps) => (
     <path d="M18 36h16" strokeWidth={2} {...ink} />
   </Svg>
 );
+
+export const CompassIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9.2" fill="var(--card)" strokeWidth={1.6} {...ink} />
+    <path d="M12 4.6L14.4 12H9.6Z" fill="var(--coral)" strokeWidth={1.4} {...ink} />
+    <path d="M12 19.4L9.6 12h4.8Z" fill="var(--periwinkle)" strokeWidth={1.4} {...ink} />
+  </Svg>
+);

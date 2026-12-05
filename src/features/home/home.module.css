@@ -40,11 +40,6 @@
   color: var(--ink-soft);
   letter-spacing: 0;
 }
-.lede {
-  margin: 22px auto 0;
-  max-width: 560px;
-  font-size: 19px;
-}
 .heroActions {
   display: flex;
   gap: 14px;
@@ -111,10 +106,6 @@
   }
   .title {
     font-size: clamp(56px, 5.6vw, 80px);
-  }
-  .lede {
-    margin-left: 0;
-    max-width: min(480px, 34vw);
   }
   .heroActions {
     justify-content: flex-start;
@@ -249,6 +240,12 @@
 .sectionHead {
   text-align: center;
   margin-bottom: 30px;
+}
+.sectionLede {
+  margin: 10px auto 0;
+  max-width: 560px;
+  font-size: 18px;
+  color: var(--ink-soft);
 }
 .sectionTitle {
   margin-top: 8px;

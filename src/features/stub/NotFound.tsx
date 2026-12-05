@@ -21,7 +21,7 @@ export function NotFound() {
             Map Hunt
           </ButtonLink>
           <ButtonLink to="/daily" variant="secondary">
-            Today’s voyage
+            Daily voyage
           </ButtonLink>
         </div>
       </Frame>

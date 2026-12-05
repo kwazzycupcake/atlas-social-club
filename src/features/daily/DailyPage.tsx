@@ -1,4 +1,4 @@
-// Today's voyage: five stops, one attempt a day, shareable result.
+// Daily voyage: five stops, one attempt a day, shareable result.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { COUNTRIES } from '../../data/countries';
@@ -8,7 +8,7 @@ import { WorldMap, type Look, type WorldMapHandle } from '../../map/WorldMap';
 import { countryColor } from '../../map/palette';
 import { recordAnswer, recordDaily, recordFound, recordMissed, useProgress, voyageStreak, type DailyRecord } from '../../progress/store';
 import { sounds } from '../../lib/sound';
-import { Button, Frame, Stamp, Ticket } from '../../components/ui';
+import { Button, ButtonLink, Frame, Stamp, Ticket } from '../../components/ui';
 import { SoundToggle } from '../../components/ui/SoundToggle';
 import { Confetti } from '../../components/ui/Confetti';
 import { BackIcon, CheckIcon, StarIcon } from '../../components/ui/Icons';
@@ -31,7 +31,7 @@ export function DailyPage() {
         </Link>
         <div className={s.headText}>
           <p className="caption">
-            Today’s voyage · No. {voyage.edition} · {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}
+            Daily voyage · No. {voyage.edition} · {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}
           </p>
           <h1 className={`brand-type ${s.title}`}>Five stops, one little trip</h1>
         </div>
@@ -360,6 +360,9 @@ function Results({ voyage, record }: { voyage: Voyage; record: DailyRecord }) {
           </ul>
           <div className={s.shareRow}>
             <Button onClick={share}>Share my result</Button>
+            <ButtonLink to="/" variant="secondary">
+              Back home
+            </ButtonLink>
             <span className={s.copied} aria-live="polite">
               {copied === 'yes' ? 'Copied! No spoilers inside.' : copied === 'no' ? 'Couldn’t copy on this browser.' : ''}
             </span>
